@@ -1,0 +1,23 @@
+!pip install pytelegrambotapi
+import telebot
+import os
+import random
+# Инициализация бота с использованием его токена
+bot = telebot.TeleBot("YOU_TOKEN")
+
+# Обработчик команды '/start' и '/hello'
+@bot.message_handler(commands=['start', 'hello'])
+def send_welcome(message):
+    bot.reply_to(message, f'Привет! Я бот {bot.get_me().first_name}! я могу помочь разобраться в проблеме экологии!')
+# Обработчик команды '/heh'
+@bot.message_handler(commands=['heh' ])
+def send_heh(message):
+    count_heh = int(message.text.split()[1]) if len(message.text.split()) > 1 else 5
+    bot.reply_to(message, "he" * count_heh)
+# мем
+@bot.message_handler(commands=['solution'])
+def send_mem(message):
+    with open('images/'+ random.choice(os.listdir('images')), 'rb') as f:
+        bot.send_photo(message.chat.id, f)
+# Запуск бота
+bot.polling()
